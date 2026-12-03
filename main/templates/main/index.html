@@ -1,0 +1,575 @@
+{% extends "main/base.html" %}{% load static %}
+{% block body %}
+
+<!-- Logo font: Bastliga One. Put BastligaOne.otf (and/or .ttf) in static/main/fonts/ -->
+<style>
+@font-face{
+  font-family:'Bastliga One';
+  src:url("{% static 'main/fonts/BastligaOne.otf' %}") format('opentype'),
+      url("{% static 'main/fonts/BastligaOne.ttf' %}") format('truetype');
+  font-weight:400;font-style:normal;font-display:swap;
+}
+</style>
+
+<!-- Custom cursor: hidden on touch devices and when reduced motion is preferred -->
+<div class="cursor cursor-dot" aria-hidden="true"></div>
+<div class="cursor cursor-ring" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="brand" aria-label="{{ p.name }} home"><span>Jasmine</span><i></i></a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    <nav id="menu" class="menu" aria-label="Primary">
+      {% for sid, label in nav %}<a href="#{{ sid }}" data-spy="{{ sid }}">{{ label }}</a>{% endfor %}
+      <a href="{% url 'main:resume' %}" class="btn-resume">Resume <span>↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO : giant PORTFOLIO -->
+  <section id="home" class="hero">
+    <div class="hero-noise" aria-hidden="true"></div>
+    <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+    <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+    <div class="hero-cross cross-one" aria-hidden="true">+</div>
+    <div class="hero-cross cross-two" aria-hidden="true">+</div>
+    <div class="hero-orb" aria-hidden="true"></div>
+
+    <!-- rising bubbles -->
+    <span class="bubble" style="--x:6%;--s:10px;--t:15s;--dl:-2s" aria-hidden="true"></span>
+    <span class="bubble" style="--x:17%;--s:18px;--t:19s;--dl:-9s" aria-hidden="true"></span>
+    <span class="bubble" style="--x:31%;--s:8px;--t:13s;--dl:-5s" aria-hidden="true"></span>
+    <span class="bubble" style="--x:48%;--s:14px;--t:21s;--dl:-12s" aria-hidden="true"></span>
+    <span class="bubble" style="--x:63%;--s:9px;--t:16s;--dl:-1s" aria-hidden="true"></span>
+    <span class="bubble" style="--x:78%;--s:20px;--t:23s;--dl:-14s" aria-hidden="true"></span>
+    <span class="bubble" style="--x:92%;--s:11px;--t:17s;--dl:-7s" aria-hidden="true"></span>
+
+    <div class="wrap hero-in">
+      <div class="hero-top hero-anim" style="--i:0">
+        <span>{{ p.name }}</span>
+        <span class="ht-line"></span>
+        <span class="ht-role"><span class="live-dot"></span>{{ p.role }}</span>
+      </div>
+
+      <h1 class="mega hero-anim" style="--i:1" aria-label="Portfolio">
+        <span class="mega-row mega-echo" aria-hidden="true"><span>P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span>O</span></span>
+
+        <span class="mega-row mega-letters" aria-hidden="true">
+          <span class="ml" style="--n:0"><b>P</b></span>
+          <span class="ml" style="--n:1"><b>O</b></span>
+          <span class="ml" style="--n:2"><b>R</b></span>
+          <span class="ml" style="--n:3"><b>T</b></span>
+          <span class="ml" style="--n:4"><b>F</b></span>
+          <span class="ml" style="--n:5"><b>O</b></span>
+          <span class="ml" style="--n:6"><b>L</b></span>
+          <span class="ml" style="--n:7"><b>I</b></span>
+          <span class="ml" style="--n:8"><b>O</b></span>
+        </span>
+
+        <span class="mega-ring ring-a" aria-hidden="true"></span>
+        <span class="mega-ring ring-b" aria-hidden="true"></span>
+
+        <span class="mega-wave" aria-hidden="true">
+          <svg viewBox="0 0 2400 120" preserveAspectRatio="none" fill="none" stroke="#4df0ff" stroke-width="3" stroke-linecap="round"><path d="M0 60 q75 -50 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0"/></svg>
+          <svg viewBox="0 0 2400 120" preserveAspectRatio="none" fill="none" stroke="#2b7bff" stroke-width="2" stroke-linecap="round"><path d="M0 60 q75 50 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0"/></svg>
+        </span>
+      </h1>
+
+      <div class="hero-foot">
+        <div class="hero-text">
+          <p class="hero-tag hero-anim" style="--i:2">Curious mind. <span class="hero-outline">Creative</span> builder<span class="hero-period">.</span></p>
+          <p class="lead hero-anim" style="--i:3">I'm <strong>{{ p.name }}</strong> — turning ideas into thoughtful digital experiences.</p>
+        </div>
+        <div class="hero-actions">
+          <div class="cta hero-anim" style="--i:4">
+            <a href="#projects" class="btn btn-primary magnetic">Explore projects <span>↘</span></a>
+            <a href="#contact" class="btn btn-ghost magnetic">Let's talk <span>↗</span></a>
+          </div>
+          <div class="socials hero-anim" style="--i:5">
+            <a href="{{ p.github }}" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+            <a href="{{ p.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bar hero-anim" style="--i:6">
+        <span class="hb-logo">Jasmine</span>
+        <span class="ht-line"></span>
+        <span class="hero-location">BASED IN INDIA <i></i> AVAILABLE TO BUILD</span>
+      </div>
+    </div>
+    <a href="#about" class="scroll-cue" aria-label="Scroll to about"><span>SCROLL TO EXPLORE</span><i>↓</i></a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section about-section">
+    <div class="about-strip reveal">
+      <a href="{% url 'main:resume' %}" class="floppy" aria-label="Open my resume">
+        <span class="floppy-label"><b>RESUME</b><small>2026</small></span>
+      </a>
+      <div class="wrap"><p class="strip-title">about me</p></div>
+    </div>
+
+    <div class="wrap">
+      <div class="about-profile">
+        <figure class="about-photo reveal" data-entrance="left">
+          <div class="visual-label label-top">CREATIVE DEVELOPER <span>✳</span></div>
+          <div class="photo-stage" data-tilt>
+            <div class="photo-backdrop"></div>
+            <div class="photo-frame">
+              <img src="{% static 'main/images/Me.png' %}" alt="Portrait of {{ p.name }}" width="480" height="600" loading="lazy">
+            </div>
+            <div class="photo-stamp"><span>Jasmine</span><small>DESIGN<br>× CODE</small></div>
+            <div class="photo-index">01 / 05</div>
+          </div>
+          <figcaption class="visual-label label-bottom"><span class="asterisk">✳</span> BUILDING IDEAS INTO REALITY</figcaption>
+        </figure>
+
+        <div class="about-intro">
+          <p class="eyebrow reveal">01 / A little introduction</p>
+          <h2 class="reveal">Not just learning.<br><span class="text-outline">Always building.</span></h2>
+          <div class="about-id reveal">
+            <p class="about-name">{{ p.name }}</p>
+            <p class="about-role">{{ p.role }}</p>
+          </div>
+          <div class="about-copy reveal">
+            <span class="side-mark">THE PERSON BEHIND THE SCREEN</span>
+            <div class="about-text">{% for para in about %}<p>{{ para }}</p>{% endfor %}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-cards">
+        {% for c in about_cards %}
+        <article class="about-tile reveal" style="--d:{{ forloop.counter0 }}" data-entrance="{% cycle 'arc-left' 'arc-right' %}" data-tilt>
+          <span class="tile-number">0{{ forloop.counter }}</span>
+          <span class="ico">{{ c.icon }}</span>
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.text }}</p>
+          <span class="tile-arrow">↗</span>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    <span class="section-watermark" aria-hidden="true">ABOUT</span>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section skills-section">
+    <div class="wrap">
+      <div class="section-head split-head">
+        <div><p class="eyebrow reveal">02 / My toolkit</p><h2 class="reveal">Tools of<br><span class="text-outline">the trade.</span></h2></div>
+        <p class="section-aside reveal">A growing toolkit for turning complex ideas into useful, good-looking things.</p>
+      </div>
+      <div class="skill-grid">
+        {% for g in skills %}
+        <article class="skill-card reveal" style="--d:{{ forloop.counter0 }}" data-entrance="{% cycle 'arc-left' 'rise' 'arc-right' %}" data-tilt>
+          <div class="skill-card-top"><span class="ico">{{ g.icon }}</span><span class="skill-count">0{{ forloop.counter }}</span></div>
+          <h3>{{ g.title }}</h3>
+          <ul>{% for s in g.items %}<li>{{ s }}</li>{% endfor %}</ul>
+          <span class="card-corner">↗</span>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+   <div class="proj-scroll">
+    <div class="proj-sticky">
+    <div class="wrap">
+      <p class="eyebrow reveal">Projects</p>
+      <h2 class="reveal">Things I've built &amp; deployed</h2>
+      <p class="proj-hint" aria-hidden="true">Scroll to spin ↓</p>
+
+      <div class="proj-grid">
+        <span class="ring-track" aria-hidden="true"></span>
+        {% for pr in projects %}
+        <article class="proj{% if pr.feature %} feature{% endif %}{% if pr.title == 'Nova Digital' %} proj--nova{% elif pr.title == 'DevStack' %} proj--devstack{% elif pr.title == 'AI Prompts Vault' %} proj--promptvault{% elif pr.title == 'ProConvert' %} proj--proconvert{% elif pr.title == 'Checkmate' %} proj--checkmate{% elif pr.title == 'Weather App' %} proj--weather{% endif %}"
+                 style="--d:{{ forloop.counter0 }}">
+
+          <div class="shot">
+            {% if pr.image %}
+              <img src="{% static pr.image %}"
+                   alt="{{ pr.title }} screenshot"
+                   loading="lazy">
+            {% else %}
+              <div class="project-preview">
+                <div class="preview-browser">
+                  <div class="preview-dots">
+                    <i></i><i></i><i></i>
+                  </div>
+                  <span>{{ pr.url|cut:"https://"|cut:"/" }}</span>
+                  <span class="preview-arrow">↗</span>
+                </div>
+
+                <div class="preview-content">
+                  <span class="preview-label">PROJECT / DIGITAL WORK</span>
+                  <h3>{{ pr.title }}</h3>
+
+                  <div class="preview-lines">
+                    <i></i><i></i><i></i>
+                  </div>
+
+                  <div class="preview-shapes">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <span class="preview-watermark">Jasmine</span>
+              </div>
+            {% endif %}
+
+            {% if pr.title == 'DevStack' or pr.title == 'Weather App' or pr.title == 'Checkmate' %}
+            <span class="favorite-sticker" aria-label="Personal favourite">
+              <span class="favorite-star" aria-hidden="true">★</span>
+              <span class="favorite-copy">PERSONAL<br>FAVOURITE</span>
+            </span>
+            {% endif %}
+
+            <span class="shot-index">
+              PROJECT {{ forloop.counter|stringformat:"02d" }}
+            </span>
+          </div>
+
+          <div class="proj-body">
+            <div class="proj-title-row">
+              <h3>{{ pr.title }}</h3>
+              <span class="proj-arrow">↗</span>
+            </div>
+
+            <p>{{ pr.description }}</p>
+
+            {% if pr.tech %}
+            <div class="chips">
+              {% for t in pr.tech %}
+                <span>{{ t }}</span>
+              {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="proj-links">
+              <a class="text-link"
+                 href="{{ pr.url }}"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Live project ↗
+              </a>
+
+              {% if pr.github %}
+              <a class="text-link"
+                 href="{{ pr.github }}"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Source code ↗
+              </a>
+              {% endif %}
+            </div>
+          </div>
+
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experiences" class="section experience-section">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <p class="eyebrow reveal">04 / The journey</p>
+        <h2 class="reveal">Learning by<br><span class="text-outline">doing.</span></h2>
+      </div>
+      <div class="timeline">
+        {% for e in experiences %}
+        <article class="tl-item reveal {{ e.kind|lower }}" data-entrance="{% cycle 'left' 'right' %}">
+          <span class="dot"></span>
+          <div class="tl-meta"><span>{{ e.kind }}</span><span>{{ e.date }}</span></div>
+          <div class="tl-card">
+            <h3>{{ e.title }}</h3>
+            <p class="meta">{{ e.org }}</p>
+            <p>{{ e.description }}</p>
+            {% if e.points %}<ul>{% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section education-section">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <p class="eyebrow reveal">05 / Foundations</p>
+        <h2 class="reveal">The learning<br><span class="text-outline">never stops.</span></h2>
+      </div>
+      <div class="edu-list">
+        {% for ed in education %}
+        <article class="edu reveal" style="--d:{{ forloop.counter0 }}" data-entrance="{% cycle 'left' 'right' %}">
+          <span class="edu-number">0{{ forloop.counter }}</span>
+          <div><h3>{{ ed.title }}</h3><p>{{ ed.org }}</p></div>
+          <span class="status">{{ ed.status }}</span>
+          <span class="edu-arrow">↗</span>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="cert-heading reveal"><div><p class="eyebrow">Verified skills</p><h3>Little badges of progress<span>.</span></h3></div><span class="cert-count">{{ certs|length|stringformat:"02d" }} CREDENTIALS</span></div>
+      <div class="cert-grid">
+        {% for c in certs %}
+        <a href="{{ c.link }}" target="_blank" rel="noopener noreferrer" class="cert reveal" style="--d:{{ forloop.counter0 }}" data-entrance="{% cycle 'arc-left' 'arc-right' %}">
+          <span class="cert-icon">✳</span>
+          <span class="cert-copy"><strong>{{ c.title }}</strong><small>{{ c.issuer }}</small></span>
+          <span class="cert-open">↗</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact-section">
+    <div class="contact-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="contact-intro">
+        <p class="eyebrow reveal">06 / Your turn</p>
+        <h2 class="reveal">Have a good<br>idea? <span>Let's make it.</span></h2>
+        <p class="contact-note reveal">Open to conversations, collaborations and interesting challenges.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p class="contact-kicker">FIND ME AROUND THE WEB</p>
+          <ul>
+            <li><span>EMAIL</span><a href="mailto:{{ p.email }}">{{ p.email }} ↗</a></li>
+            <li><span>GITHUB</span><a href="{{ p.github }}" target="_blank" rel="noopener noreferrer">Explore my code ↗</a></li>
+            <li><span>LINKEDIN</span><a href="{{ p.linkedin }}" target="_blank" rel="noopener noreferrer">Let's connect ↗</a></li>
+          </ul>
+        </div>
+        <form class="form reveal" method="post" action="{% url 'main:index' %}#contact" novalidate>
+          {% csrf_token %}
+          <div class="form-heading"><span>DROP A MESSAGE</span><i>✳</i></div>
+          {% if messages %}<div class="msgs" role="alert">{% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}</div>{% endif %}
+          {% for f in form.visible_fields %}{% if f.name != "website" %}
+          <div class="field{% if f.errors %} has-err{% endif %}">
+            <label for="{{ f.id_for_label }}">{{ f.label|capfirst }}</label>{{ f }}
+            {% for e in f.errors %}<small class="err">{{ e }}</small>{% endfor %}
+          </div>
+          {% endif %}{% endfor %}
+          <div class="hp" aria-hidden="true">{{ form.website.label_tag }}{{ form.website }}</div>
+          <button type="submit" class="btn btn-primary magnetic">Send message <span>↗</span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><a href="#home" class="brand"><span>Jasmine</span><i></i></a><p>{{ p.tagline }}</p></div>
+    <nav aria-label="Footer">{% for sid, label in nav %}<a href="#{{ sid }}">{{ label }}</a>{% endfor %}</nav>
+    <div class="foot-links"><a href="{{ p.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="{{ p.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:{{ p.email }}">Email ↗</a></div>
+  </div>
+  <div class="wrap footer-bottom"><span>© <span id="yr">2026</span> {{ p.name }}</span><span>DESIGNED WITH CURIOSITY <b>✳</b></span><a href="#home">BACK TO TOP ↑</a></div>
+</footer>
+
+<script>
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+  // Custom cursor
+  if (finePointer && !reduceMotion) {
+    const dot = document.querySelector('.cursor-dot');
+    const ring = document.querySelector('.cursor-ring');
+    if (dot && ring) {
+      let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+      document.addEventListener('pointermove', e => {
+        x = e.clientX; y = e.clientY;
+        dot.style.transform = `translate3d(${x}px,${y}px,0)`;
+      });
+      const follow = () => {
+        rx += (x - rx) * .16; ry += (y - ry) * .16;
+        ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+        requestAnimationFrame(follow);
+      };
+      follow();
+      document.querySelectorAll('a,button,[data-tilt]').forEach(el => {
+        el.addEventListener('pointerenter', () => ring.classList.add('cursor-hover'));
+        el.addEventListener('pointerleave', () => ring.classList.remove('cursor-hover'));
+      });
+    }
+  }
+
+  // Hero depth: the outline echo and the checkered sphere drift with the pointer
+  if (finePointer && !reduceMotion) {
+    const hero = document.getElementById('home');
+    if (hero) {
+      hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5) * 2);
+        hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5) * 2);
+      });
+      hero.addEventListener('pointerleave', () => {
+        hero.style.setProperty('--mx', 0);
+        hero.style.setProperty('--my', 0);
+      });
+    }
+  }
+
+  // Gentle card tilt; no layout changes and disabled on touch/reduced-motion.
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--rx', `${(0.5 - py) * 5}deg`);
+        card.style.setProperty('--ry', `${(px - 0.5) * 5}deg`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  // Magnetic button micro-interaction
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll('.magnetic').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        el.style.transform = `translate(${dx * .08}px,${dy * .12}px)`;
+      });
+      el.addEventListener('pointerleave', () => el.style.transform = '');
+    });
+  }
+  // ===== Projects: scroll-driven ring -> grid =====
+  // Cards spiral out onto a ring, spin one full turn while you scroll,
+  // then fly into their grid slots. Without JS / with reduced motion it is just a normal grid.
+  (() => {
+    if (reduceMotion) return;
+    const sec = document.getElementById('projects');
+    if (!sec) return;
+    const holder = sec.querySelector('.proj-scroll');
+    const stage = sec.querySelector('.proj-sticky');
+    const grid = sec.querySelector('.proj-grid');
+    const track = sec.querySelector('.ring-track');
+    const hint = sec.querySelector('.proj-hint');
+    const cards = grid ? Array.from(grid.querySelectorAll('.proj')) : [];
+    if (!holder || !stage || !grid || cards.length < 3) return;
+
+    const TAU = Math.PI * 2;
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    let vw = 0, vh = 0, D = 0, cx = 0, cy = 0, Rx = 0, Ry = 0, frontW = 0, pad = 0;
+    let data = [], ticking = false, wasSettled = false;
+
+    const clearCards = () => cards.forEach(c => {
+      c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = '';
+      c.style.removeProperty('--clip');
+    });
+
+    function measure() {
+      sec.classList.add('is-live');
+      clearCards();
+      vw = document.documentElement.clientWidth;
+      vh = window.innerHeight;
+      const small = vw < 650;
+      pad = parseFloat(getComputedStyle(cards[0]).paddingTop) * 2 || 18;
+      data = cards.map(c => {
+        const s = c.querySelector('.shot');
+        return { x: c.offsetLeft, y: c.offsetTop, w: c.offsetWidth, h: c.offsetHeight, sh: s ? s.offsetHeight : c.offsetHeight * .55 };
+      });
+      const gw = grid.clientWidth;
+      cx = gw / 2;
+      cy = Math.max(110, (vh - grid.offsetTop) / 2);
+      Rx = small ? gw * .34 : Math.min(gw * .42, 470);
+      Ry = Rx * (small ? .3 : .2);
+      frontW = small ? Math.min(gw * .5, 210) : 300;
+      D = Math.round(vh * (small ? 4.2 : 4.8));
+      holder.style.height = (stage.offsetHeight + D) + 'px';
+      track.style.width = (Rx * 2) + 'px';
+      track.style.height = (Ry * 2) + 'px';
+      track.style.left = (cx - Rx) + 'px';
+      track.style.top = (cy - Ry) + 'px';
+      wasSettled = false;
+    }
+
+    function render(p) {
+      const n = cards.length;
+      const emerge = easeOut(clamp(p / .16));        // 0 → .16  : spiral out onto the ring
+      const spin = clamp((p - .16) / .58);           // .16 → .74: one full turn
+      const g = easeIO(clamp((p - .74) / .18));      // .74 → .92: assemble into the grid
+      const settled = p >= .92;
+
+      sec.classList.toggle('is-settled', settled);
+      if (hint) hint.style.opacity = String(1 - clamp(p / .2));
+      track.style.opacity = settled ? '0' : String(emerge * (1 - g) * .9);
+
+      if (settled) {
+        if (!wasSettled) clearCards();
+        wasSettled = true;
+        return;
+      }
+      wasSettled = false;
+
+      cards.forEach((c, i) => {
+        const d = data[i];
+        const ang = i / n * TAU + spin * TAU - (1 - emerge) * 2.6;
+        const s = Math.sin(ang), co = Math.cos(ang);
+        const f = (co + 1) / 2;                       // 1 = front of the ring
+        const sc0 = (frontW / d.w) * (.38 + .62 * Math.pow(f, 2.2)) * (.2 + .8 * emerge);
+        const extra0 = Math.max(0, d.h - d.sh - pad); // hide the text part while on the ring
+        const tx0 = cx + s * Rx * emerge - (d.x + d.w / 2);
+        const ty0 = cy + co * Ry * emerge + (extra0 / 2) * sc0 - (d.y + d.h / 2);
+        const tx = tx0 * (1 - g), ty = ty0 * (1 - g);
+        const sc = lerp(sc0, 1, g);
+        const op = lerp((.2 + .8 * Math.pow(f, 1.3)) * emerge, 1, g);
+        const ry = s * 30 * emerge * (1 - g);
+        c.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) perspective(900px) rotateY(' + ry.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+        c.style.opacity = op.toFixed(3);
+        c.style.zIndex = String(1 + Math.round(f * 50));
+        c.style.setProperty('--clip', (extra0 * (1 - g)).toFixed(1) + 'px');
+      });
+    }
+
+    function update() {
+      const r = holder.getBoundingClientRect();
+      const lead = vh * .45;
+      render(clamp((lead - r.top) / (D + lead)));
+    }
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; update(); });
+    };
+
+    let lastW = 0, rt;
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => {
+        const w = document.documentElement.clientWidth;
+        if (Math.abs(w - lastW) > 1 || Math.abs(window.innerHeight - vh) > 120) {
+          lastW = w; measure(); update();
+        }
+      }, 150);
+    });
+    window.addEventListener('load', () => { measure(); update(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); update(); });
+    lastW = document.documentElement.clientWidth;
+    measure(); update();
+  })();
+})();
+</script>
+{% endblock %}

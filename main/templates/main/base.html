@@ -1,0 +1,27 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ p.name }} — Frontend & Full Stack Developer{% endblock %}</title>
+<meta name="description" content="Portfolio of {{ p.name }}: BCA student and Python Full Stack + AI trainee building responsive web projects.">
+<meta name="theme-color" content="#151B2B">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+<script>
+/* Runs before first paint: decides whether the intro plays. Skipped on revisits (per tab) and for reduced motion. */
+(function(d){var r=d.documentElement;r.classList.add('js');
+var seen=false;try{seen=sessionStorage.getItem('jm-intro')==='1'}catch(e){}
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(seen||rm){r.classList.add('page-ready')}else{r.classList.add('intro-active')}})(document);
+</script>
+<noscript><style>#loader{display:none!important}html.intro-active{overflow:auto}</style></noscript>
+</head>
+<body>
+{% include "main/_loader.html" %}
+<a class="skip-link" href="#main">Skip to content</a>
+{% block body %}{% endblock %}
+<script src="{% static 'main/js/script.js' %}" defer></script>
+</body>
+</html>

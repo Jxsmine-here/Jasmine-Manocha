@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-label="Portrait placeholder">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24284a"/><stop offset="1" stop-color="#151B2B"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#536DFE"/><stop offset="1" stop-color="#24C9B5"/></linearGradient></defs>
+<rect width="480" height="600" fill="url(#g)"/><circle cx="240" cy="220" r="86" fill="url(#a)" opacity=".9"/>
+<path d="M70 600c0-110 78-190 170-190s170 80 170 190z" fill="url(#a)" opacity=".75"/>
+<text x="240" y="548" text-anchor="middle" font-family="sans-serif" font-size="18" letter-spacing="4" fill="#F4F3EF" opacity=".8">PLACEHOLDER · REPLACE WITH PHOTO</text></svg>
