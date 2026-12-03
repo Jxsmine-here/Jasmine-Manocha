@@ -1,4 +1,4 @@
-# Jasmine Manocha — Django Portfolio
+# Jasmine Manocha Django Portfolio
 
 Django · Python · HTML/CSS · Vanilla JS · SQLite. Contact form saves to the database and is readable in Django Admin.
 
